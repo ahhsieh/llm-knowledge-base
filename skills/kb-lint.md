@@ -10,14 +10,15 @@ Run 5 sequential health checks on the wiki using index-first navigation. Prints 
 
 ## Steps
 
-### 1. Read Config
+### 1. Check KB Path
 
 ```bash
-cat ~/.claude/kb-config.json
+[ -f ".kb/manifest.json" ] || { echo "Not inside a knowledge base."; exit 1; }
 ```
 
-Extract `kb_path`. Expand `~` to the actual home directory path.
-Set this as `KB_PATH` for all subsequent steps.
+**If the output is "Not inside a knowledge base." — stop immediately. Do not proceed to any further steps. Reply only with: "Not inside a knowledge base."**
+
+Otherwise, set `KB_PATH` = `$PWD` for all subsequent steps.
 
 ### 2. Read the Index
 
